@@ -1,0 +1,93 @@
+(defwidget audio_pu []
+	(box	
+			:halign "center"
+			:space-evenly false
+
+		(box
+			(scale 
+				:valign "end"
+    				:min 5                   ; يفضل 1 عشان الشاشة ما تظلم تماماً
+    				:max 101
+    				:value audio
+    				:class "pu_slider"
+    				:orientation "v"           ; "v" لو تبغاه طولي، أو "h" لو تبغاه عرضي
+    				:flipped true              ; اقلب المحور لو تبغى السحب لفوق يزيد ولتحت ينقص
+    				:onchange "pactl set-sink-volume @DEFAULT_SINK@ {}%"
+  		)
+
+		)	
+		(box	:orientation "v"	:class "pu_audio_slider_overlay_leayer_box"
+			(button	:valign "start"  :class "pu_audio_slider_settings_btn"	"󰇘")
+			(box	:space-evenly false
+					:halign "center"
+					:valign "end"
+					:spacing 2
+					:class "pu_slider_icon_box"
+				(label :text ""	:class "pu_slider_icon")
+				(label :valign "center"	 :class { audio < 25 ? "pu_audio_slider_wave1_hide" : "pu_audio_slider_wave1" })
+				(label :valign "center" :class { audio < 50 ? "pu_audio_slider_wave2_hide" : "pu_audio_slider_wave2"})
+				(label :valign "center" :class { audio < 75 ? "pu_audio_slider_wave3_hide" : "pu_audio_slider_wave3"})
+			)
+		)
+	)
+)
+
+(defwindow audio_pu
+           :monitor 0
+           :geometry (geometry :x "70px"
+                               :y "0px"
+                               :width "0px"
+                               :height "0px"
+                               :anchor "left center")
+           :stacking "fg"
+           :reserve (struts :distance "10px" :side "left")
+           :windowtype "desktop"
+           :wm-ignore true
+  (audio_pu))
+
+(defwidget bright_pu []
+	(box	
+			:halign "center"
+			:space-evenly false
+
+		(box
+			(scale 
+				:valign "end"
+    				:min 5                   ; يفضل 1 عشان الشاشة ما تظلم تماماً
+    				:max 101
+    				:value audio
+    				:class "pu_slider"
+    				:orientation "v"           ; "v" لو تبغاه طولي، أو "h" لو تبغاه عرضي
+    				:flipped true              ; اقلب المحور لو تبغى السحب لفوق يزيد ولتحت ينقص
+    				:onchange "pactl set-sink-volume @DEFAULT_SINK@ {}%"
+  		)
+
+		)	
+		(box	:orientation "v"	:class "pu_audio_slider_overlay_leayer_box"
+			(button	:valign "start"  :class "pu_audio_slider_settings_btn"	"󰇘")
+			(box	:space-evenly false
+					:halign "center"
+					:valign "end"
+					:spacing 2
+					:class "pu_slider_icon_box"
+				(label :text ""	:class "pu_slider_icon")
+				(label :valign "center"	 :class { audio < 25 ? "pu_audio_slider_wave1_hide" : "pu_audio_slider_wave1" })
+				(label :valign "center" :class { audio < 50 ? "pu_audio_slider_wave2_hide" : "pu_audio_slider_wave2"})
+				(label :valign "center" :class { audio < 75 ? "pu_audio_slider_wave3_hide" : "pu_audio_slider_wave3"})
+			)
+		)
+	)
+)
+
+(defwindow bright_pu
+           :monitor 0
+           :geometry (geometry :x "70px"
+                               :y "0px"
+                               :width "0px"
+                               :height "0px"
+                               :anchor "left center")
+           :stacking "fg"
+           :reserve (struts :distance "0px" :side "left")
+           :windowtype "desktop"
+           :wm-ignore true
+  (bright_pu))

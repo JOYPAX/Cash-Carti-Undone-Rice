@@ -1,0 +1,4 @@
+(include "bar/bar.yuck")
+(include "sidepanel/sidepanel.yuck")
+(include "widgets/widgets.yuck")
+(include "popup/popup.yuck")

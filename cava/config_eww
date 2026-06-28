@@ -1,0 +1,7 @@
+[general]
+bars = 8
+
+[output]
+method = raw
+raw_target = /tmp/cava.fifo
+bit_format = 8bit

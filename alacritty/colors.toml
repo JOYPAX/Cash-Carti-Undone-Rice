@@ -1,0 +1,13 @@
+[colors.primary]
+background = "#101018"  
+foreground = "#c8bcc2"   
+
+[colors.normal]
+black   = "#101018" # (Overlay)
+red     = "#515367" # (Love)
+green   = "#5F6074" # (Pine)
+yellow  = "#67667A" # (Gold)
+blue    = "#8D737B" # (Foam)
+magenta = "#737285" # (Iris)
+cyan    = "#887B8B" # (Rose)
+white   = "#c8bcc2" # (Text)

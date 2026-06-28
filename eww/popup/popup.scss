@@ -1,0 +1,115 @@
+
+.pu_slider trough {
+    background-color: $background; 
+    min-height: 200px;
+    min-width: 60px; 
+    border-radius: 0;
+}
+
+.pu_slider highlight {
+    background-color: $color3; 
+    border-radius: 0px;
+}
+
+.pu_audio_slider_overlay_leayer_box {
+	margin: 0em 0em 0em -60px;	
+	padding: .5em 0em;
+}
+
+.pu_slider_icon_box {
+	background: transparentize($foreground, 0.75);
+	padding: 1em .8em;
+
+	border-radius: 10px;
+}
+
+.pu_slider_icon {
+	color: transparentize($background, 0);
+	font-size:	1.5em;
+}
+
+.pu_audio_slider_wave1 {
+	background: transparentize($background, 0);
+	padding: 0em .15em;
+	margin: 0em 0em;
+	border-radius: 1em;
+}
+
+.pu_audio_slider_wave2 {
+	background: transparentize($background, 0);
+	padding: .25em .15em;
+	border-radius: 1em;
+}
+
+.pu_audio_slider_wave3 {
+	background: transparentize($background, 0);
+	padding: .5em .2em;
+	border-radius: 1em;
+}
+
+//
+// Hide Waves
+//
+
+.pu_audio_slider_wave1_hide {
+	background: transparentize($background, 0);
+	padding: 0em .15em;
+	margin: 0em 0em;
+	border-radius: 1em;
+	opacity: .75;
+	opacity: .25;
+}
+
+.pu_audio_slider_wave2_hide {
+	background: transparentize($background, 0);
+	padding: .25em .15em;
+	border-radius: 1em;
+	opacity: .25;
+}
+
+.pu_audio_slider_wave3_hide {
+	background: transparentize($background, 0);
+	padding: .5em .2em;
+	border-radius: 1em;
+	opacity: .25;
+}
+
+.pu_audio_slider_settings_btn {
+	transition: font-size .2s cubic-bezier(0,.59,.18,1);
+	color: transparentize($foreground, 0.25);
+	padding: 0em 0em;
+	font-size: 2em;
+	border-radius: 8px;
+	
+}
+
+.pu_audio_slider_settings_btn:hover {
+	font-size: 2.5em;
+	
+}
+
+
+//
+//
+//
+
+.pu_bright_slider_icon {
+	color: transparentize($background, 0);
+	margin: 0em 0em 0em -.5em;
+	font-size:	1.2em;
+	font-family: Mono fur nerd font;
+}
+.pu_bright_slider_dot {
+	background: transparentize($background, 0);
+	font-size: .01em;
+	padding: 0em 2em;;
+	border-radius: 1em;
+}
+
+.pu_bright_slider_dot_lt {
+	background: transparentize($background, 0);
+	font-size: .01em;
+	padding: 0em 2em;
+	margin: 0em 0em -0em 0em;
+	border-radius: 1em;
+}

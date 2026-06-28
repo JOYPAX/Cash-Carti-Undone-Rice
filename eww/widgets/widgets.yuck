@@ -1,0 +1,166 @@
+;;	~~~~~~~~~~~~~~\
+;;	DASHBOARD WIN  |
+;;	~~~~~~~~~~~~~~/
+
+(defwindow dashboard
+           :monitor 0
+           :geometry (geometry :x "70px"
+                               :y "-20px"
+                               :width "400px"
+                               :height "1040px"
+                               :anchor "left bottom")
+           :stacking "fg"
+           :windowtype "desktop"
+           :wm-ignore true
+  (dashboard))
+
+;;	~~~~~~~~~~~~~~~~~\
+;;	DASHBOARD WIDGET  |
+;;	~~~~~~~~~~~~~~~~~/
+
+(defvar wal "assets/images/wal.png")
+(defvar pfp "assets/images/profile.png")
+(defvar active_tab false)
+
+  (defwidget dashboard []
+	(box	:orientation "v"	:class "dashboard"		
+		(centerbox	:valign "start"		:class "nav"
+			(box	:halign "start"
+				(label :text "󰕮 Dashboard"	:class "title")
+			)
+			(box  )
+			
+			(box	:halign "end"	
+				(button :class "close_button"		:onclick "eww close dashboard" "󰅖")
+			)
+		)		(box  :space-evenly false :spacing 10 :class "container"	(quick_toggles) (sliders))
+	)
+  )
+
+  (defvar night_light false)
+
+  (defwidget quick_toggles []
+	(box	:valign "end" 
+			:halign "start" 
+			:spacing 4
+		(button :onclick "redshift -O4200 && eww update night_light=true"	:onrightclick "redshift -x && eww update night_light=false"		:class { night_light == false ? "button" : "active_button"} "󰌵")
+		(button :class "button" "")
+	)
+  )
+
+ (defwidget sliders []
+	(box
+		(box	:orientation "v"
+				:valign "end"
+				:spacing 10
+				:space-evenly false
+			(box	:space-evenly false
+					:spacing 10
+				(scale 
+					:valign "start"
+    				:min 5                   ; يفضل 1 عشان الشاشة ما تظلم تماماً
+    				:max 101
+    				:value audio
+    				:hexpand true
+    				:class "slider"
+    				:flipped true              ; اقلب المحور لو تبغى السحب لفوق يزيد ولتحت ينقص
+    				:onchange "pactl set-sink-volume @DEFAULT_SINK@ {}%"
+  			  	)
+  			  	(label :text ""	:class "slider_icon")
+			)
+				(label :halign "center"  :class "sliders_sep")
+			(box	:space-evenly false
+					:spacing 10
+				(scale 
+					:hexpand true
+					:valign "end"
+    				:min 5                   ; يفضل 1 عشان الشاشة ما تظلم تماماً
+    				:max 101
+    				:value bright
+    				:class "slider"
+    				:flipped true              
+    				:onchange "brightnessctl set {}%"
+				)
+				(label :text "󰃠"	:class "slider_icon")
+			)
+		)
+	)
+ )
+
+(defwidget connections []
+	(box	:valign "end"	:spacing 10
+		(box	:class "network_box"
+			(label :text "WIFI")		
+		)
+		(box	:class "network_box"
+				(label :text "Bluetouth")		
+		)		
+	)
+)
+;;	~~~~~~~~~~\
+;;	CLOCK WIN  |
+;;	~~~~~~~~~~/
+
+(defwindow clock-widget
+           :monitor 0
+           :geometry (geometry :x "-40px"
+                               :y "40px"
+                               :width "0%"
+                               :height "0px"
+                               :anchor "right top")
+           :stacking "bg"
+           :windowtype "desktop"
+           :wm-ignore false
+  (clock-widget))
+
+;;	~~~~~~~~~~~~~\
+;;	CLOCK WIDGET  |
+;;	~~~~~~~~~~~~~/
+
+(defpoll clock-widget :interval "1s" "date '+%H:%M %p'")
+(defpoll clock-widget-date :interval "1s" "date '+ %Y | %A'")
+
+  (defwidget clock-widget []
+	(box	:orientation "v"
+			:space-evenly false
+		(label :text {clock-widget})
+		(label :text {clock-widget-date}	:class "clock_widget_date")
+	)
+  )
+
+
+;; The Screenlock Widget Content Placement
+;; ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+(defpoll lock_clock :interval "1s" "date '+%H:%M %p'")
+
+(defwidget screen_lock []
+	(box 
+		(centerbox	
+			(box		:space-evenly false
+				
+			)
+			(box	:valign "center"	:orientation "v"	:space-evenly false;
+				(box	:orientation "v"		:space-evenly false;
+				(label :style "background-image: url('${pfp}');"	:class "lock_pfp")
+				(label :halign "center" :text "Jaser"	:class "lock_username")
+
+				)
+			)
+			(box	
+				(label :text {lock_clock}	:class "lock_clock")
+			)
+		)
+	)
+)
+
+(defwindow lock
+           :monitor 0
+           :geometry (geometry :x "0"
+                               :y "0px"
+                               :width "1920px"
+                               :height "1080px"
+                               :anchor "center top")
+           :stacking "fg"
+           :windowtype "dock"
+           :wm-ignore true
+  (screen_lock))

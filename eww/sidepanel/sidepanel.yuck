@@ -1,0 +1,31 @@
+
+(defvar sidepanel_showed false)
+(defvar active_sidepanel_tab false)
+
+(defwidget sidepanel []
+	(box	:class {sidepanel_showed == true ? "sidepanel_showed" : "sidepanel_hided"}	:orientation "v"
+		(box	:valign "start"		:class "header"
+			(label		:halign "start"	:text "Sidepanel"	:class "header_title")	
+			(box	:space-evenly false	:spacing 20 	:valign "center"
+								(label :class	{ active_sidepanel_tab  == true ? "active_personal_tab_btn_bg" : "active_setting_tab_btn_bg"})
+				(button		:onclick "eww update active_sidepanel_tab=true"	:class	{ active_sidepanel_tab  == true ? "sidepanel_active_tab_button" : "sidepanel_tab_button"}	"Personal")
+				(button 	:onclick "eww update active_sidepanel_tab=false"	   :class	{ active_sidepanel_tab  == false ? "sidepanel_active_tab_button" : "sidepanel_tab_button"}"Setting")
+			)
+		)
+		(box
+
+		)
+	)
+)
+
+(defwindow sidepanel
+           :monitor 0
+           :geometry (geometry :x "75px"
+                               :y "20px"
+                               :width "400px"
+                               :height "840px"
+                               :anchor "left top")
+           :stacking "fg"
+           :windowtype "dock"
+           :wm-ignore false
+  (sidepanel))

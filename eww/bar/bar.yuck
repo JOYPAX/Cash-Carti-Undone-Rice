@@ -1,0 +1,267 @@
+
+
+(defwidget bar []
+	(box	:space-evenly false
+		(sidepanel)
+		(centerbox	:orientation "v"
+					:class "sidebar"
+			(box	:valign "start"
+					:orientation "v"
+					:space-evenly false
+					:spacing 10
+				(sidepanel_btn)
+				(label :halign "center" :class "h_sep")
+				(workspaces)
+			)
+			(box
+					)
+			(box	:valign "end"
+					:orientation "v"
+					:space-evenly false
+					:spacing 8
+				(nba)
+				(clock)
+			)
+		)
+	)
+)
+
+;;	~~~~~~~~~~~~~~~~~\
+;;	Sidepanel Button  |
+;;	~~~~~~~~~~~~~~~~~/
+
+(defwidget sidepanel_btn []
+	(button	:onclick { sidepanel_showed == true ? "~/.config/eww/scripts/sidepanel_hiding.sh" : "eww update sidepanel_showed=true"} :class	"sidepanel_btn" "")
+)
+
+;;	~~~~~~~~~~~\
+;;	Workspaces  |
+;;	~~~~~~~~~~~/
+
+(defpoll current-ws :interval "0.1s" "bspc query -D -d .focused --names | tr -d '\\n'")
+(defpoll occupied-ws :interval "0.1s" "bspc query -D -d .occupied --names | xargs")
+
+(defwidget workspaces []
+  (box :class "workspaces"
+       :halign "center"
+       :orientation "v"
+       :space-evenly false
+       :spacing 8
+    
+    (button :onclick "bspc desktop -f 1" 
+            :class {matches(occupied-ws, "\\bI\\b") ? "ws-one active-ws" : "ws-one ws-btn"} 
+            (label :text "󰈹" :angle "45"))
+    
+    (button :onclick "bspc desktop -f 2" 
+            :class {matches(occupied-ws, "\\bII\\b") ? "ws-two active-ws" : "ws-two ws-btn"}  
+            (label :text "󰈮" :angle "45"))
+    
+    (button :onclick "bspc desktop -f 3" 
+            :class {matches(occupied-ws, "\\bIII\\b") ? "ws-three active-ws" : "ws-three ws-btn"}  
+            (label :text "󱎓" :angle "45"))
+    
+    (button :onclick "bspc desktop -f 4" 
+            :class {matches(occupied-ws, "\\bIV\\b") ? "ws-four active-ws" : "ws-four ws-btn"}  
+            (label :text "󰉋" :angle "-45"))
+    
+    (button :onclick "bspc desktop -f 5" 
+            :class {matches(occupied-ws, "\\bV\\b") ? "ws-five active-ws" : "ws-five ws-btn"}  
+            (label :text "" :angle "45"))
+    
+    (button :onclick "bspc desktop -f 6" 
+            :class {matches(occupied-ws, "\\bVI\\b") ? "ws-six active-ws" : "ws-six ws-btn"}  
+            (label :text "󰎇" :angle "45"))
+    (label :class "active-ws-bg ws-pos-${current-ws}")
+  ))
+
+
+;;	~~~~~\
+;;	 NBA  |
+;;	~~~~~/
+
+
+(defwidget nba []
+	(box	:orientation "v"
+			:space-evenly false
+			:spacing 0
+			:halign "center"
+			:class "nba"
+		(bright)
+		(audio)
+
+					(wifi_signal :strength wifi_signal :offline "󰤭" :excellent "󰤨" :good "󰤥"
+								:okay "󰤢" :slow "󰤟")
+					;; 
+	)
+)
+
+;;	~~~~~~~\
+;;	 Audio  |
+;;	~~~~~~~/
+
+(defpoll audio :interval "500ms" 
+  :initial "50"
+  :run-while control_center_visible
+  `pactl get-sink-volume @DEFAULT_SINK@ 2>/dev/null | grep 'Volume:' | head -n1 | awk '{print $5}' | tr -d '%' || echo "50"`)
+(defvar audio_revealed false)
+
+(defwidget audio []
+	(eventbox
+		:onhover "eww update audio_revealed=true"
+		:onhoverlost "eww update audio_revealed=false"
+		(box	:orientation "v"
+				:spacing 1
+				:space-evenly false
+			(revealer
+				:reveal audio_revealed
+				:transition "slidedown"
+				:duration "400ms"
+				(scale 
+					:valign "end"
+    				:min 5                   ; يفضل 1 عشان الشاشة ما تظلم تماماً
+    				:max 101
+    				:value audio
+    				:class "bright_slider"
+    				:orientation "v"           ; "v" لو تبغاه طولي، أو "h" لو تبغاه عرضي
+    				:flipped true              ; اقلب المحور لو تبغى السحب لفوق يزيد ولتحت ينقص
+    				:onchange "pactl set-sink-volume @DEFAULT_SINK@ {}%"
+  				)
+			)
+			(button	:class "audio"	"󰕾")
+		)
+	)
+)
+
+;;	~~~~~~~~\
+;;	 Bright  |
+;;	~~~~~~~~/
+
+(defpoll bright :interval "1s" "brightnessctl i | grep -oP '\\(\\K[0-9]+(?=%\\))'")
+(defvar bright_revealed false)
+
+(defwidget bright []
+	(eventbox
+		:onhover "eww update bright_revealed=true"
+		:onhoverlost "eww update bright_revealed=false"
+		(box	:orientation "v"
+				:spacing 1
+				:space-evenly false
+			(revealer
+				:reveal bright_revealed
+				:transition "slidedown"
+				:duration "400ms"
+				(scale 
+					:valign "end"
+    				:min 5                   ; يفضل 1 عشان الشاشة ما تظلم تماماً
+    				:max 101
+    				:value bright
+    				:class "bright_slider"
+    				:orientation "v"           ; "v" لو تبغاه طولي، أو "h" لو تبغاه عرضي
+    				:flipped true              
+    				:onchange "brightnessctl set {}%"
+  				)
+			)
+			(button	:class "bright"	"󰃠")
+		)
+	)
+)
+
+;;	~~~~~~~\
+;;	 WIFI   |
+;;	~~~~~~~/
+
+(defpoll net_name :interval "1s"
+  `nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d: -f2 || echo "Disconnected"`)
+  
+(defpoll wifi_signal :interval "5s"
+  "nmcli -t -f active,signal dev wifi | grep '^yes' | cut -d: -f2 || echo '0'")
+  
+(defwidget wifi_signal [strength offline excellent
+                    good okay slow]
+    (box    :halign "center"        :class "wifi_signal"
+        :space-evenly false
+        (label :text {wifi_signal == "" ? offline :
+        strength < 26 ? slow :
+        strength < 51 ? okay :
+        strength < 76 ? good : excellent})
+  )
+)
+
+(defwidget wifi []
+	(box	:orientation "v"
+			:space-evenly false
+			:halign "center"
+			:spacing 10
+			:class "wifi_box"
+		(label :text {net_name}	:angle "90")
+		(wifi_signal :strength wifi_signal :offline "󰤭" :excellent "󰤨" :good "󰤥"
+					:okay "󰤢" :slow "󰤟")
+	)
+)
+
+
+;;	~~~~~~~\
+;;	 CLOCK  |
+;;	~~~~~~~/
+
+(defpoll clock-m :interval "1s"	`date +%M`)
+(defpoll clock-h :interval "1s"	`date +%H`)
+(defpoll day-name :interval "1s"	`date +%a`)
+(defpoll day-num :interval "1s"	`date +%d/%m`)
+ 
+(defwidget clock []
+	(box	:orientation "v"
+			:halign "center"
+			:space-evenly false
+			:spacing 2
+			:class "clock"
+
+		(label :text {clock-m}	:class "clock-m")
+			(box	:spacing 3
+					:halign "center"
+				(label :class "clock_sep")
+				(label :class "clock_sep")
+				(label :class "clock_sep")
+			)
+		(label :text {clock-h}	:class "clock-h")
+
+		(box	:space-evenly false
+				:spacing 0
+				:orientation "v"
+				:class "clock_icon_box"
+
+
+				(label :text {day-name}	:class "day_name")
+				(label :text {day-num}	:class "day_numb")
+				(box	:spacing 3
+						:halign "center"
+						:class "cal_btn_sep_box"
+					(label :class "clock_sep")
+					(label :class "clock_sep")
+					(label :class "clock_sep")
+				)
+				(button 	:class "cal_btn" "")
+		)
+	)
+)
+
+;;	
+;;	Power Button
+;;	
+
+;;	~~~~~~~~~\
+;;	 BAR WIN  |
+;;	~~~~~~~~~/
+
+(defwindow bar
+           :monitor 0
+           :geometry (geometry :x "10px"
+                               :y "0px"
+                               :width "55px"
+                               :height "1040"
+                               :anchor "left center")
+           :stacking "fg"
+           :reserve (struts :distance "65px" :side "left")
+           :windowtype "desktop"
+           :wm-ignore false
+  (bar))

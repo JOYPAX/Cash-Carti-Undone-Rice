@@ -1,0 +1,10 @@
+[general]
+import = ["~/.cache/wal/alacritty.toml"]
+
+[font]
+normal = { family = "Fantasque Sans Mono"}
+size = 7.1
+
+[window]
+opacity = 1
+padding = { x = 20, y = 20}

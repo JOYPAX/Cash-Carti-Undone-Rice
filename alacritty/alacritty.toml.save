@@ -1,0 +1,16 @@
+
+general.import = ["~/.cache/wal/alacritty.toml"]
+[window]
+padding.x = 20
+padding.y = 20
+opacity = 1
+
+[font]
+size = 6.1
+
+[font.normal]
+family = ""
+style = "bold"
+
+[cursor]
+style = "Block"
